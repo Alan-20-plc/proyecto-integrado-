@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ========================================================
+   ESTILOS PERSONALIZADOS: FUNERARIA CRISTO REY (TEMUCO)
+   Paleta: Azul Noche (#090E1A) + Gris Crema Solemne (#F5F2EB) + Oro (#D4AF37)
+   ======================================================== */
+
+:root {
+    --color-crema: #F5F2EB;
+    --color-marfil: #EFECE4;
+    --color-noche: #090E1A;
+    --color-petroleo: #162E4D;
+    --color-oro: #D4AF37;
+    
+    /* Semáforo de Urnas y Flota */
+    --semaforo-disponible: #10B981;
+    --semaforo-preordenada: #F59E0B;
+    --semaforo-comprada: #2563EB;
+    --semaforo-danada: #EF4444;
+}
+
+/* Tarjeta Scrum Urna */
+.urna-scrum-card {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.urna-scrum-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 20px -3px rgba(22, 46, 77, 0.12), 0 6px 8px -2px rgba(22, 46, 77, 0.08);
+}
+
+/* Indicador Pulsante de Semáforo */
+.dot-pulse {
+    position: relative;
+}
+.dot-pulse::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    background-color: currentColor;
+    opacity: 0.35;
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring {
+    0%, 100% { transform: scale(0.9); opacity: 0.4; }
+    50% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Estilos de impresión para PDF */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: white !important;
+        color: black !important;
+    }
+}
